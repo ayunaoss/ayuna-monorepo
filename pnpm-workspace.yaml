@@ -11,4 +11,4 @@ allowBuilds:
   "@biomejs/biome": true
 minimumReleaseAgeExclude:
   # Keep in step with the @ayunaio/scaffold version in package.json when bumping it.
-  - "@ayunaio/scaffold@0.2.1"
+  - "@ayunaio/scaffold@0.2.2"

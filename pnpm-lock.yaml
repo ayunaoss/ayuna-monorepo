@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@ayunaio/scaffold':
-        specifier: ^0.2.1
-        version: 0.2.1(nx@23.2.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18)))
+        specifier: ^0.2.2
+        version: 0.2.2(nx@23.2.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18)))
       '@biomejs/biome':
         specifier: ^2.6.9
         version: 2.6.11
@@ -231,8 +231,8 @@ packages:
     resolution: {integrity: sha512-oGMAgGoQdBXbZqNG0Ze56CHjDZ1IDYOwGYxYjO5KLSlz5HiNQ9udIXsPZ61VWaHGZ5XW/jyjmr6t2xz2jGVwbQ==}
     engines: {node: '>=18'}
 
-  '@ayunaio/scaffold@0.2.1':
-    resolution: {integrity: sha512-foOpC7xGdxp57On4iaC6CESEfQx03GTCLLhS86Z5jemJdLjfW5AUIS1jbE5qTMF/R5SCGC0f+JdiTfK+/9O+Vw==}
+  '@ayunaio/scaffold@0.2.2':
+    resolution: {integrity: sha512-6ofmO/w1r5Kt9otyL0HSMUDHU8NuQYZ4aVkMsQvcdyTwaapwJiiJLzGBCsIUFajlXCAKq8AIsA4IK7MXTmPs+w==}
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -3311,7 +3311,7 @@ snapshots:
     dependencies:
       json-schema: 0.4.0
 
-  '@ayunaio/scaffold@0.2.1(nx@23.2.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18)))':
+  '@ayunaio/scaffold@0.2.2(nx@23.2.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18)))':
     dependencies:
       '@bufbuild/buf': 1.75.0
       '@nx/devkit': 23.2.0(nx@23.2.0(@swc-node/register@1.11.1(@swc/core@1.15.8(@swc/helpers@0.5.18))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.15.8(@swc/helpers@0.5.18)))

@@ -6,7 +6,7 @@
   "private": true,
   "packageManager": "pnpm@12.26.0",
   "devDependencies": {
-    "@ayunaio/scaffold": "^0.2.1",
+    "@ayunaio/scaffold": "^0.2.2",
     "@biomejs/biome": "^2.6.9",
     "@bufbuild/buf": "^1.75.0",
     "@nx/js": "23.2.0",
