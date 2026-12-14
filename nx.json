@@ -29,6 +29,10 @@
     "workspace-purge": {
       "executor": "@ayunaio/scaffold:workspace-purge",
       "cache": false
+    },
+    "projects-sync": {
+      "executor": "@ayunaio/scaffold:projects-sync",
+      "cache": false
     }
   },
   "neverConnectToCloud": true,

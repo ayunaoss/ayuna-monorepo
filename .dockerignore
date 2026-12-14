@@ -1,0 +1,21 @@
+# Containerfiles build from the monorepo root; keep local state and build
+# output out of the build context. Podman and Buildah also read this file.
+.git
+.nx
+.venv
+**/.venv
+node_modules
+**/node_modules
+**/dist
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/test-output
+**/coverage
+**/out-tsc
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+!**/.env.example
+**/.envrc

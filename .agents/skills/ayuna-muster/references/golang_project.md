@@ -11,6 +11,7 @@
     run:
         timeout: 5m
     linters:
+        default: none
         enable:
             - govet
             - revive
@@ -21,13 +22,13 @@
             - goimports
     ```
 
-    golangci-lint 2.x requires `version: "2"` and only auto-detects dot-prefixed names (`.golangci.yml`); a v1-style file or a plain `golangci.yml` is rejected or ignored. Verify with `golangci-lint config verify`, and replace any v1 `golangci.yml` that a scaffold generator wrote.
+    golangci-lint 2.x requires `version: "2"` and only auto-detects dot-prefixed names (`.golangci.yml`); a v1-style file or a plain `golangci.yml` is rejected or ignored. Verify with `golangci-lint config verify`.
     Extend the yaml file to add linter and formatter specific configurations as needed.
 * For monorepos with `go.work`, run `go work sync` only when workspace dependencies change.
 
 ## Checking and Debugging
 
-* Use root-level `go.work` as the workspace source; run commands from the repo root so all `use` modules resolve together. A new project missing from `go.work` needs `pnpm nx workspace-sync`.
+* Use root-level `go.work` as the workspace source, so all `use` modules resolve together. From the repo root, name packages by path (`./libs/go/<name>/...`); `./...` and `go mod` commands work only inside a module folder. A new project missing from `go.work` needs `pnpm nx projects-sync && pnpm nx sync` (or `pnpm nx workspace-sync` when dependencies must also be installed; ask first).
 * Prefer local LSP (gopls) diagnostics first; confirm with `go vet`.
 * Check changed files by their packages, not the whole workspace:
   * `go vet ./<module-dir>/<pkg>/...` (e.g. `go vet ./libs/go/<name>/...`)
@@ -88,8 +89,8 @@
     ```
 
 * Prefer `WithMaxGoroutines` for bounded work; use `WithFirstError` when the remaining tasks are expected to return `context.Canceled` after the first failure. `pool.Wait` propagates panics and joins errors.
-* A single long-lived goroutine that is part of a start/stop protocol (for example `http.Server.Serve` or a ticker loop tied to a context) may use a bare `go` when waiting before shutdown would block the lifecycle. It must have an explicit context/channel lifecycle and a `//go:allow-bare-go: <reason>` comment on the same line or the line above, explaining why `conc` does not fit. This is the only exception; never use bare `go` for a group or for fire-and-forget work.
-* Tests follow the same rule: groups of test goroutines use `conc`; a test that starts one blocking server or function in the background is the same lifecycle exception, not a reason to skip `conc` for real fan-out.
+* A single long-lived goroutine that is part of a start/stop protocol (for example `http.Server.Serve` or a ticker loop tied to a context) may use a bare `go` when waiting before shutdown would block the lifecycle. It must have an explicit context/channel lifecycle and a `//go:allow-bare-go: <reason>` comment on its own line directly above the `go` statement, explaining why `conc` does not fit (Go rejects a `//go:` comment at the end of a code line as a misplaced compiler directive). This is the only exception; never use bare `go` for a group or for fire-and-forget work.
+* Tests follow the same rule: groups of test goroutines use `conc`; a test that starts one blocking server or function in the background is the same lifecycle exception, not a reason to skip `conc` for real fan-out. Tests need no directive: the guard does not check bare `go` in `_test.go` files.
 * Keep `sync.Mutex`/`sync.RWMutex` for protecting state; `conc` is for goroutine lifecycle, not mutual exclusion.
 * Never let a goroutine own an error that is not returned or logged; check the `conc` wait result.
 * This skill packages the guard at `$MR/assets/tools/go_guard/guard.py` (`$MR`: this skill's folder, see SKILL.md). Run it from the target repository root with `python3 $MR/assets/tools/go_guard/guard.py --root .`, and add it to CI to enforce these rules.
@@ -116,7 +117,7 @@
   * `strings.Index`/`HasPrefix`/`HasSuffix` pairs become `strings.Cut`/`CutPrefix`/`CutSuffix`.
   * explicit map copy loops become `maps.Copy`; membership loops become `slices.Contains`; backward index loops become `slices.Backward`.
   * `ptr(x)` helpers become `new(expr)`; remove helpers that become unused.
-  * `WaitGroup.Add(1)` plus `go` plus `Done` becomes `WaitGroup.Go`.
+  * existing `sync.WaitGroup` `Add(1)` plus `go` plus `Done` code becomes `conc.WaitGroup` with `wg.Go` (new code never uses `sync.WaitGroup`; see “Goroutines and Concurrency”).
   * `reflect.TypeOf(x)` becomes `reflect.TypeFor[T]()` where applicable.
   * redundant embedded-field names in composite literals are removed.
   * unnecessary loop-variable copies such as `f := f` are removed.
@@ -134,7 +135,7 @@
 
 ## Verification Before Commit
 
-Run these for every touched module and fix every diagnostic:
+Run these in every touched module folder (`cd <module-dir>`) and fix every diagnostic:
 
 * `gopls check <changed files>` and `gopls check -severity=hint <changed files>`; the hint pass catches `modernize` diagnostics.
 * `go mod tidy -diff` in every touched module; it must print nothing. Use `GOWORK=off` when checking a module against its own `go.mod` rather than the workspace.

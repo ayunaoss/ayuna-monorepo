@@ -5,22 +5,22 @@
   set `target-version = "py312"` in `pyproject.toml`, and use uv.
 * Verify uv with `uv self version`. If not found, install with `curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="${HOME}/.local" UV_NO_MODIFY_PATH=1 sh`
 * Ask before installing uv or changing dependencies or lockfiles.
-* When dependency synchronization is required, run repository command; otherwise run `uv sync --all-groups --all-packages` from project root.
-* Root-level `pyproject.toml` `[tool.uv.workspace]` `members` lists the Python projects. A new project missing there needs `pnpm nx workspace-sync`.
+* When dependency synchronization is required, run repository command; otherwise run `uv sync --all-groups --all-packages` from the monorepo root.
+* Root-level `pyproject.toml` `[tool.uv.workspace]` `members` lists the Python projects. A new project missing there needs `pnpm nx projects-sync && pnpm nx sync` (or `pnpm nx workspace-sync` when dependencies must also be installed; ask first).
 * Use `ruff` as the recommended linter, installed only when approved.
-* Use `basedpyright` for type checking and IntelliSense in Python projects.
+* Use `basedpyright` for type checking and IntelliSense in new Python projects. A project whose `pyproject.toml` already declares `pyright` (the scaffold generators add it) may keep it; use one checker per project and run that one.
 * Fix lint and type-checking errors. Fix warnings where possible. Suppress a warning only with a specific, documented reason.
 * Prefer `asyncio` for concurrent programming and asynchronous I/O operations in Python projects.
 * Use `pytest` and its asyncio extensions for testing asynchronous code in Python projects.
 
 ## Checking and Debugging
 
-* Prefer local LSP (basedpyright) diagnostics first; confirm with the CLI.
+* Prefer local LSP (basedpyright or pyright) diagnostics first; confirm with the CLI.
 * Run from the repo root through uv, scoped to changed files:
   * `uv run ruff check <files>` (add `--fix` for safe fixes).
   * `uv run ruff format --check <files>`.
-  * `uv run --package <project-name> pytest <path>` for related tests.
-  * `uv run basedpyright <files>` for type checks.
+  * `uv run --package <package-name> --group test pytest <path>` for related tests. `<package-name>` is `name` in the project's `pyproject.toml` (`<repo-namespace>-<project-name>` for generated projects).
+  * `uv run --package <package-name> basedpyright <files>` (or `pyright`, whichever the project declares) for type checks.
 * Use `uv sync --all-groups --all-packages` only when dependencies changed and with approval.
 
 ## Code Formatting
