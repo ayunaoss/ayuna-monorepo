@@ -58,3 +58,13 @@ For example, if you choose the namespace as `acmecorp` and the name as `my-examp
 > * Ensure to update this *README* file with appropriate documentation for your monorepo project.
 
 ---
+
+## Agent skills
+
+The `.agents/skills/specmaker-monorepo` skill gives coding agents the scaffolding commands, per-language rules, Containerfiles and licence files for this monorepo.
+
+> **IMPORTANT**: it requires the seven **[ayuna-specmaker](https://github.com/ayunaoss/ayuna-specmaker)** skills, which run every change as a spec-driven workflow. An agent stops and asks you to install them if they are missing:
+>
+> ```bash
+> npx skills add ayunaoss/ayuna-specmaker --skill '*' -a opencode -a claude-code
+> ```

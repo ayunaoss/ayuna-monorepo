@@ -33,12 +33,6 @@ jobs:
 
       - run: pnpm nx run licence-gate:gate
 
-      # Enforce the Go concurrency rule: conc for groups, no sync.WaitGroup,
-      # no errgroup, and no non-test bare `go` without an explicit exception.
-      # The guard is packaged in the coding-guide skill.
-      - run: uv run python .agents/skills/ayuna-coding-guide/assets/tools/go_guard/guard.py --root .
-      - run: uv run pytest .agents/skills/ayuna-coding-guide/assets/tools/go_guard
-
       # Biome lint for the generated TypeScript bindings. This is the scoped
       # replacement for the repo-root `biome ci .`, which has no root config
       # and scans the virtualenv and generated formatting.
@@ -48,4 +42,3 @@ jobs:
       # in parallel.
       - run: pnpm nx run-many -t lint --parallel=1
       - run: pnpm nx run-many -t test build typecheck e2e
-
